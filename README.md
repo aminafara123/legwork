@@ -1,6 +1,6 @@
-# claude-delegate
+# legwork
 
-Save your Claude Code weekly limit. This kit makes your top tier model delegate the heavy work to Opus subagents automatically, and gives you an `opus` command for the terminal. One agent, one rule, one command. No dependencies, no server, nothing running in the background, about forty lines you can read in a minute.
+Save your Claude Code weekly limit. Your top model makes the calls, Opus does the legwork. This plugin makes your top tier model delegate the heavy work to Opus subagents automatically. One agent, one rule, one hook. No server, nothing running in the background, and the part that changes how Claude works is two short files you can read in a minute.
 
 In my four best sessions the top model wrote 15% of the output tokens and Opus workers wrote 85%. See [Real numbers](#real-numbers).
 
@@ -12,7 +12,7 @@ Claude Code meters its top tier models with tight weekly usage limits. If your b
 
 - Your orchestrating model keeps the thinking: planning, review, the final answer
 - Heavy self-contained work like features, refactors, broad research and long docs gets spawned as an Opus subagent instead of running inline
-- From any terminal, `opus` opens an Opus session, or answers a one shot prompt without touching your main session at all
+- `/legwork:stats` measures your own split between the top model and Opus workers, from the session transcripts on your machine
 
 ## Real numbers
 
@@ -44,31 +44,38 @@ The median task in these sessions ran 56 tool calls and 23 minutes inside its Op
 4) Lines added come from Edit and Write calls and include docs.
 5) One person, my own projects. Your share depends on how much of your work is heavy enough to hand off.
 
+To measure your own, type `/legwork:stats`. It runs `skills/stats/scripts/usage_stats.py`, which reads the transcripts on your machine and prints counts only, no chat text. The token and task numbers above follow the same counting rules.
+
 ## Whats inside
 
 | Piece | What it does |
 |---|---|
+| `rules/delegation.md` | The delegation rule, sixteen lines. It tells the orchestrator to route heavy work to Opus subagents |
+| `hooks/hooks.json` | One hook: a plain `cat` of the rule when a session starts, so the rule is in every session. No script behind it |
 | `agents/opus-worker.md` | A generic worker agent pinned to `model: opus`. Any session can hand it a self-contained task |
-| `rules/delegation.md` | A delegation rule appended to `~/.claude/CLAUDE.md` once. It tells the orchestrator to route heavy work to Opus subagents |
-| `opus.js` | The `opus` terminal command. No args opens an interactive Opus session, args become a one shot prompt |
+| `skills/stats/` | The `/legwork:stats` skill. A Python script that reads your local transcripts and prints counts, nothing else. Needs Python 3 |
+| `opus.js` | Optional `opus` terminal command. No args opens an interactive Opus session, args become a one shot prompt |
 
 ## Quick start
 
-From a copy of this repo:
+Inside Claude Code, type:
 
-```bash
-node install.js
+```
+/plugin marketplace add aminafara123/legwork
+/plugin install legwork@legwork
 ```
 
-Thats the whole install: the agent and the rule are in place and new Claude Code sessions pick them up on start. It installs into `~/.claude`, or into `$CLAUDE_CONFIG_DIR` if you have one set. For the `opus` terminal command too, install the folder globally:
+Pick "Install for you". Thats the whole install: the rule and the worker are active in every new session. In the Claude desktop app, open the Code tab, press + and choose Add plugins.
 
-```bash
-npm i -g .
+Then see your own numbers at any time:
+
+```
+/legwork:stats
 ```
 
-Prefer checking before running? `./test.sh` checks the pieces.
+Prefer no plugin? From a copy of this repo, `node install.js` copies the agent and appends the rule to your `CLAUDE.md` instead, in `~/.claude` or in `$CLAUDE_CONFIG_DIR` if you have one set. `npm i -g .` adds the optional `opus` terminal command, and `./test.sh` checks the pieces.
 
-From the terminal:
+With the `opus` command, from the terminal:
 
 ```bash
 opus                                          # interactive Opus session
@@ -94,7 +101,7 @@ The session above is demo data. The mechanism is exactly what the kit installs. 
 - **The scarce quota goes further.** Top tier tokens get spent on steering and judgement, Opus tokens get spent on typing.
 - **It routes the agents you already have.** If you run a pack of specialist agents, the rule tells the orchestrator to spawn them with the Opus override, so they all become Opus workers without editing a single file of theirs.
 - **Nothing to trust blindly.** No binaries, no API keys, no wrapper sitting between you and Claude. Standard documented Claude Code features underneath, and every line of the kit is readable in one sitting.
-- **Reversible in a minute.** Delete the agent file, the `opus` script and the rule block from `~/.claude/CLAUDE.md`. Nothing else was touched.
+- **Reversible in a minute.** Uninstall the plugin and it is gone. None of your own files were touched.
 
 ## FAQ
 
@@ -109,6 +116,9 @@ No. Pinning a model in an agent definition and overriding the model per spawned 
 
 **What happens when Anthropic updates Opus?**
 The `opus` alias resolves to the latest Opus model, so the kit follows along with no changes.
+
+**Does it work in the regular Claude chat app?**
+No. It works where Claude Code runs: the terminal, the Code tab of the Claude desktop app and VS Code. Regular chat on the web, desktop and phone loads a plugin's skills but skips its agents and hooks, so there is no Opus worker to hand anything to. Cowork does load agents and hooks, but I have not tested legwork there yet.
 
 **Does the rule always fire?**
 Its an instruction the model follows, not a hard router. In practice models follow it well, but nothing enforces it, and quick two minute edits stay inline on purpose.

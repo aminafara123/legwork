@@ -1,9 +1,9 @@
 {
-  "name": "claude-delegate",
-  "version": "1.0.2",
-  "description": "Save your Claude Code weekly limit: route heavy work to Opus subagents automatically, with an opus command for the terminal",
+  "name": "legwork",
+  "version": "2.0.0",
+  "description": "Save your Claude Code weekly limit: your top model makes the calls, Opus subagents do the legwork",
   "bin": {
-    "claude-delegate": "install.js",
+    "legwork": "install.js",
     "opus": "opus.js"
   },
   "scripts": {
@@ -13,7 +13,10 @@
     "install.js",
     "opus.js",
     "agents/",
-    "rules/"
+    "rules/",
+    "hooks/",
+    "skills/",
+    ".claude-plugin/"
   ],
   "keywords": [
     "claude-code",
@@ -23,15 +26,16 @@
     "delegation",
     "token-usage",
     "weekly-limit",
-    "cli"
+    "plugin",
+    "legwork"
   ],
   "author": "Al Amin Bashir Afara",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/aminafara123/claude-delegate.git"
+    "url": "git+https://github.com/aminafara123/legwork.git"
   },
-  "homepage": "https://github.com/aminafara123/claude-delegate#readme",
+  "homepage": "https://github.com/aminafara123/legwork#readme",
   "engines": {
     "node": ">=18"
   }

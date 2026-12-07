@@ -7,7 +7,21 @@ node --check opus.js
 grep -q "^model: opus" agents/opus-worker.md
 grep -q "^name: opus-worker" agents/opus-worker.md
 grep -qF "# Opus delegation" rules/delegation.md
-node -e "const p = require('./package.json'); if (!p.bin.opus || !p.bin['claude-delegate']) process.exit(1)"
+node -e "const p = require('./package.json'); if (!p.bin.opus || !p.bin.legwork) process.exit(1)"
+# Plugin pieces: valid JSON, an allowed name, one version everywhere, and a hook
+# that does nothing but read the rule file.
+node - <<'JS'
+const m = require('./.claude-plugin/plugin.json');
+const k = require('./.claude-plugin/marketplace.json');
+const h = require('./hooks/hooks.json');
+const p = require('./package.json');
+const cmd = h.hooks.SessionStart[0].hooks[0].command;
+if (/^(claude|anthropic)/.test(m.name)) process.exit(1);
+if (m.version !== p.version || k.plugins[0].name !== m.name) process.exit(1);
+if (cmd !== 'cat "${CLAUDE_PLUGIN_ROOT}/rules/delegation.md"') process.exit(1);
+JS
+grep -q "^name: stats" skills/stats/SKILL.md
+if command -v python3 >/dev/null; then python3 skills/stats/scripts/test_usage_stats.py >/dev/null; fi
 # Install twice into a throwaway config folder: files land there, rule added once.
 tmp=$(mktemp -d)
 CLAUDE_CONFIG_DIR="$tmp" node install.js >/dev/null

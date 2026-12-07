@@ -1,0 +1,16 @@
+{
+  "name": "legwork",
+  "description": "Marketplace for the legwork plugin.",
+  "owner": {
+    "name": "Al Amin Bashir Afara",
+    "url": "https://github.com/aminafara123"
+  },
+  "plugins": [
+    {
+      "name": "legwork",
+      "source": "./",
+      "description": "Your top model makes the calls, Opus subagents do the legwork. Saves the weekly limit of the top model in Claude Code.",
+      "category": "productivity"
+    }
+  ]
+}
