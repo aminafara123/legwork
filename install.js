@@ -6,7 +6,8 @@ const path = require("path");
 const os = require("os");
 
 const here = __dirname;
-const claudeDir = path.join(os.homedir(), ".claude");
+const claudeDir =
+  process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), ".claude");
 
 fs.mkdirSync(path.join(claudeDir, "agents"), { recursive: true });
 fs.copyFileSync(
@@ -27,6 +28,6 @@ if (!current.includes("# Opus delegation")) {
   fs.writeFileSync(claudeMd, current + glue + rule);
 }
 
-console.log("installed: opus-worker agent and delegation rule in ~/.claude/CLAUDE.md");
+console.log("installed: opus-worker agent and delegation rule in " + claudeMd);
 console.log("new Claude Code sessions pick it up on start");
-console.log('for the opus terminal command, install globally: npm i -g claude-delegate');
+console.log("for the opus terminal command, run in this folder: npm i -g .");

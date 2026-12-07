@@ -2,6 +2,8 @@
 
 Save your Claude Code weekly limit. This kit makes your top tier model delegate the heavy work to Opus subagents automatically, and gives you an `opus` command for the terminal. One agent, one rule, one command. No dependencies, no server, nothing running in the background, about forty lines you can read in a minute.
 
+In my four best sessions the top model wrote 15% of the output tokens and Opus workers wrote 85%. See [Real numbers](#real-numbers).
+
 ## The problem
 
 Claude Code meters its top tier models with tight weekly usage limits. If your best model types every line of code itself, the cap goes fast. Claude Code can already spawn subagents on any model, and Opus handles implementation work very well. The capability sits there unused because nothing makes it the default. Thats the whole gap this kit closes.
@@ -11,6 +13,36 @@ Claude Code meters its top tier models with tight weekly usage limits. If your b
 - Your orchestrating model keeps the thinking: planning, review, the final answer
 - Heavy self-contained work like features, refactors, broad research and long docs gets spawned as an Opus subagent instead of running inline
 - From any terminal, `opus` opens an Opus session, or answers a one shot prompt without touching your main session at all
+
+## Real numbers
+
+Measured on 2026-12-07 from my own Claude Code transcripts, August 9 to December 7, 2026. Counts are output tokens, each API response counted once. The top model is the top tier model running the session.
+
+### My four best sessions
+
+| Session | Days | Output tokens | Top model | Opus workers | Tasks sent to Opus | Lines added |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 2 | 1.12M | 11% | 88% | 12 | 4,559 |
+| 2 | 1 | 0.74M | 14% | 86% | 10 | 3,156 |
+| 3 | 6 | 4.06M | 16% | 84% | 66 | 31,122 |
+| 4 | 3 | 3.73M | 16% | 84% | 30 | 9,898 |
+| **All four** | **12** | **9.65M** | **15%** | **85%** | **118** | **48,735** |
+
+The median task in these sessions ran 56 tool calls and 23 minutes inside its Opus worker.
+
+### Wider numbers
+
+- Every session where no worker ran on the top model: 19 sessions, 52.4M output tokens, 76% written by Opus workers.
+- Everything over four months: 136 sessions, 130.4M output tokens, 959 tasks sent to Opus. Opus workers wrote 66% of the output and added 377,926 of the 470,487 lines. This includes the weeks before the kit and sessions where I ran workers on the top model on purpose.
+- Before the kit, in August and September, the top model wrote all 3.05M output tokens, about half directly and half through subagents on the same model. From October on, Opus workers wrote 63% to 75% each month.
+
+### What these numbers do not show
+
+1) Output token share is not weekly limit saved. That depends on how your plan weighs each model. Watch /usage for a week.
+2) Input tokens are not counted. The orchestrator still reads every worker report.
+3) Background Haiku calls do not appear in the transcripts, so they are missing here.
+4) Lines added come from Edit and Write calls and include docs.
+5) One person, my own projects. Your share depends on how much of your work is heavy enough to hand off.
 
 ## Whats inside
 
@@ -22,18 +54,19 @@ Claude Code meters its top tier models with tight weekly usage limits. If your b
 
 ## Quick start
 
-```bash
-npx claude-delegate
-```
-
-Thats the whole install: the agent and the rule are in place and new Claude Code sessions pick them up on start. For the `opus` terminal command too, install globally instead:
+From a copy of this repo:
 
 ```bash
-npm i -g claude-delegate
-claude-delegate
+node install.js
 ```
 
-Prefer reading before running? Clone the repo and run `node install.js`, it does exactly the same thing, and `./test.sh` checks the pieces.
+Thats the whole install: the agent and the rule are in place and new Claude Code sessions pick them up on start. It installs into `~/.claude`, or into `$CLAUDE_CONFIG_DIR` if you have one set. For the `opus` terminal command too, install the folder globally:
+
+```bash
+npm i -g .
+```
+
+Prefer checking before running? `./test.sh` checks the pieces.
 
 From the terminal:
 
@@ -54,7 +87,7 @@ Inside a Claude Code session running a top tier model:
   session spent its own tokens only on this summary.
 ```
 
-The session above is demo data. The mechanism is exactly what the kit installs.
+The session above is demo data. The mechanism is exactly what the kit installs. Measured numbers are in [Real numbers](#real-numbers).
 
 ## Why youd want it
 
