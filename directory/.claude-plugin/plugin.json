@@ -1,0 +1,13 @@
+{
+  "name": "legwork",
+  "version": "2.0.1",
+  "description": "Save your Claude Code weekly limit: your top model makes the calls, Opus subagents do the legwork. One worker agent and one skill that carries the delegation rule.",
+  "author": {
+    "name": "Al Amin Bashir Afara",
+    "url": "https://github.com/aminafara123"
+  },
+  "homepage": "https://github.com/aminafara123/legwork#readme",
+  "repository": "https://github.com/aminafara123/legwork",
+  "license": "MIT",
+  "keywords": ["opus", "subagents", "delegation", "weekly-limit", "token-usage"]
+}

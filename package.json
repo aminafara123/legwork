@@ -1,6 +1,6 @@
 {
   "name": "legwork",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Save your Claude Code weekly limit: your top model makes the calls, Opus subagents do the legwork",
   "bin": {
     "legwork": "install.js",

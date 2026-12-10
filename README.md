@@ -55,6 +55,7 @@ To measure your own, type `/legwork:stats`. It runs `skills/stats/scripts/usage_
 | `agents/opus-worker.md` | A generic worker agent pinned to `model: opus`. Any session can hand it a self-contained task |
 | `skills/stats/` | The `/legwork:stats` skill. A Python script that reads your local transcripts and prints counts, nothing else. Needs Python 3 |
 | `opus.js` | Optional `opus` terminal command. No args opens an interactive Opus session, args become a one shot prompt |
+| `directory/` | The copy submitted to Anthropic's plugin directory: the worker and the rule as a skill. The directory takes no hooks or scripts from individual developers, so this copy has neither |
 
 ## Quick start
 

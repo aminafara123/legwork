@@ -1,6 +1,6 @@
 ---
 name: opus-worker
-description: "Use this agent for any self-contained heavy task: implementing a feature, a refactor, research across many files, drafting long docs. It runs on Opus, so the orchestrating model's own quota is spared. Give it complete context in the prompt, it does not see the conversation."
+description: "Use proactively for any self-contained task that will take more than a couple of tool calls: implementing a feature, a refactor, research across many files, drafting long docs. It runs on Opus, so the main model's own quota is spared. Give it complete context in the prompt, it does not see the conversation."
 model: opus
 ---
 

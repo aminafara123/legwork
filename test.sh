@@ -29,4 +29,11 @@ CLAUDE_CONFIG_DIR="$tmp" node install.js >/dev/null
 test -f "$tmp/agents/opus-worker.md"
 test "$(grep -c '^# Opus delegation' "$tmp/CLAUDE.md")" = 1
 rm -rf "$tmp"
+# directory/ is the hook-free, script-free copy submitted to Anthropic's plugin directory.
+cmp agents/opus-worker.md directory/agents/opus-worker.md
+cmp LICENSE directory/LICENSE
+node -e "const a = require('./.claude-plugin/plugin.json'), b = require('./directory/.claude-plugin/plugin.json'); if (a.name !== b.name || a.version !== b.version) process.exit(1)"
+node -e "const f = require('fs'); if (!f.readFileSync('directory/skills/delegate/SKILL.md', 'utf8').includes(f.readFileSync('rules/delegation.md', 'utf8').trim())) process.exit(1)"
+test -z "$(find directory -type f ! -name '*.md' ! -name '*.json' ! -name '*.png' ! -name LICENSE)"
+test ! -e directory/hooks
 echo ok
